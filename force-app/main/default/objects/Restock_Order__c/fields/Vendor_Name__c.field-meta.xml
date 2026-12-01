@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendor_Name__c</fullName>
+    <label>Vendor Name</label>
+    <description>Name of the supplier the spare parts are being purchased from, used for vendor purchasing history.</description>
+    <inlineHelpText>Enter the name of the vendor or supplier fulfilling this order, up to 100 characters.</inlineHelpText>
+    <type>Text</type>
+    <length>100</length>
+    <required>true</required>
+</CustomField>

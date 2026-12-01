@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Complete_If_Unpaid</fullName>
+    <active>true</active>
+    <description>Prevents closing a repair order as Completed while Payment Status is still Pending.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, "Completed"),
+    ISPICKVAL(Payment_Status__c, "Pending")
+)</errorConditionFormula>
+    <errorDisplayField>Payment_Status__c</errorDisplayField>
+    <errorMessage>Payment Status must be Paid or Waived before marking the Repair Order as Completed.</errorMessage>
+</ValidationRule>

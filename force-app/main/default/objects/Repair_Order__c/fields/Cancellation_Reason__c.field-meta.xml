@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cancellation_Reason__c</fullName>
+    <label>Cancellation Reason</label>
+    <description>Reason the repair order was cancelled, used to analyze why customers or the shop call off repairs.</description>
+    <inlineHelpText>Briefly explain why this repair order was cancelled. Fill this in when the status is set to Cancelled.</inlineHelpText>
+    <type>Text</type>
+    <length>255</length>
+    <required>false</required>
+</CustomField>

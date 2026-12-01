@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technician__c</fullName>
+    <label>Technician</label>
+    <description>Technician assigned to carry out the repair, used for workload tracking and productivity reporting.</description>
+    <inlineHelpText>Select the technician responsible for this repair. Leave blank until one is assigned.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>Technician__c</referenceTo>
+    <relationshipLabel>Repair Orders</relationshipLabel>
+    <relationshipName>Repair_Orders</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Device_Model__c</fullName>
+    <label>Device Model</label>
+    <description>Brand and model of the device being repaired, used to identify compatible spare parts and spot recurring faults.</description>
+    <inlineHelpText>Enter the brand and model, for example Dell Latitude 5420 or iPhone 13.</inlineHelpText>
+    <type>Text</type>
+    <length>100</length>
+    <required>true</required>
+</CustomField>

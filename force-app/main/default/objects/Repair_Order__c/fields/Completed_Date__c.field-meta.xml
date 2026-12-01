@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completed_Date__c</fullName>
+    <label>Completed Date</label>
+    <description>Date the repair was finished, used to measure turnaround time and to start the warranty period.</description>
+    <inlineHelpText>Enter the date the repair was completed. Leave blank until the work is done.</inlineHelpText>
+    <type>Date</type>
+    <required>false</required>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User__c</fullName>
+    <label>User</label>
+    <description>Links the technician record to the Salesforce user who logs in and works repair tickets.</description>
+    <inlineHelpText>Select the Salesforce user account this technician signs in with.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Technicians</relationshipLabel>
+    <relationshipName>Technicians</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

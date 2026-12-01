@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Quantity__c</fullName>
+    <label>Order Quantity</label>
+    <description>Number of units of the spare part requested from the vendor, used to calculate the total purchase cost.</description>
+    <inlineHelpText>Enter the number of units to order as a whole number.</inlineHelpText>
+    <type>Number</type>
+    <precision>6</precision>
+    <scale>0</scale>
+    <required>true</required>
+</CustomField>

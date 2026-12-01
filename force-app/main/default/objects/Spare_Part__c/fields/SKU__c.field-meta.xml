@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SKU__c</fullName>
+    <label>SKU</label>
+    <description>Unique stock keeping unit code that identifies a spare part and links it to external supplier or inventory systems.</description>
+    <inlineHelpText>Enter the unique SKU for this part, up to 40 characters. SKUs are not case-sensitive, so ab-1 and AB-1 count as the same value.</inlineHelpText>
+    <type>Text</type>
+    <length>40</length>
+    <required>true</required>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+    <externalId>true</externalId>
+</CustomField>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Technician</label>
+    <pluralLabel>Technicians</pluralLabel>
+    <description>The Technician object tracks repair staff who handle FixFlow tickets. It captures Email (required), Phone, Specialization (required), and Availability Status (required, default Available), and can link to a Salesforce User. Commonly used for assignment, workload planning, and availability tracking.</description>
+    <nameField>
+        <label>Technician Name</label>
+        <type>Text</type>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <enableActivities>true</enableActivities>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableHistory>true</enableHistory>
+</CustomObject>

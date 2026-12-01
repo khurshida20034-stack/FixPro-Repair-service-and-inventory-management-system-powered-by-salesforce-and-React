@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Charge__c</fullName>
+    <label>Service Charge</label>
+    <description>Flat labor or service fee charged for the repair, separate from parts, used when billing the customer.</description>
+    <inlineHelpText>Enter the service or labor charge for this repair, including up to two decimal places. Defaults to 0.</inlineHelpText>
+    <type>Currency</type>
+    <precision>10</precision>
+    <scale>2</scale>
+    <required>false</required>
+    <defaultValue>0</defaultValue>
+</CustomField>

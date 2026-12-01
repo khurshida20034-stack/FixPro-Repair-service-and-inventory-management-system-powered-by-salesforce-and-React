@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Purchase_Cost__c</fullName>
+    <label>Total Purchase Cost</label>
+    <description>Total amount payable to the vendor for this order, calculated as order quantity times unit purchase price.</description>
+    <inlineHelpText>Calculated automatically from Order Quantity and Unit Purchase Price. This field cannot be edited.</inlineHelpText>
+    <type>Currency</type>
+    <precision>12</precision>
+    <scale>2</scale>
+    <formula><![CDATA[Order_Quantity__c * Unit_Purchase_Price__c]]></formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>

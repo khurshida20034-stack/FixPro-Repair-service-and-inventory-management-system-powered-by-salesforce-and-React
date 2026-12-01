@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subtotal__c</fullName>
+    <label>Subtotal</label>
+    <description>Repair charge before tax, calculated as the service charge plus the total of parts used plus the visit charge.</description>
+    <inlineHelpText>Calculated automatically as Service Charge plus Parts Total plus Visit Charge. This field cannot be edited.</inlineHelpText>
+    <type>Currency</type>
+    <precision>12</precision>
+    <scale>2</scale>
+    <formula><![CDATA[Service_Charge__c + Parts_Total__c + Visit_Charge__c]]></formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estimate_Approved__c</fullName>
+    <label>Estimate Approved</label>
+    <description>Records whether the customer has approved the repair estimate, used to decide when work can proceed.</description>
+    <inlineHelpText>Check this box once the customer has approved the estimated cost.</inlineHelpText>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

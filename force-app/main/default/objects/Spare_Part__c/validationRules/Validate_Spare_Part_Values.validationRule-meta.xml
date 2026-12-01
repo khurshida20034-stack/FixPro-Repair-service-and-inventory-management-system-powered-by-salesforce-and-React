@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Spare_Part_Values</fullName>
+    <active>true</active>
+    <description>Prevents negative values for stock quantity, reorder level, unit cost, or selling price.</description>
+    <errorConditionFormula>OR(
+    Stock_Quantity__c &lt; 0,
+    Reorder_Level__c &lt; 0,
+    Unit_Cost__c &lt; 0,
+    Selling_Price__c &lt; 0
+)</errorConditionFormula>
+    <errorMessage>Stock Quantity, Reorder Level, Unit Cost, and Selling Price cannot be negative.</errorMessage>
+</ValidationRule>

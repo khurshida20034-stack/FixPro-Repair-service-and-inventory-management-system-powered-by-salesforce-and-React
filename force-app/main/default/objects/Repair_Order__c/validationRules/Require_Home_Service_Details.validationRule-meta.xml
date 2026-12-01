@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Home_Service_Details</fullName>
+    <active>true</active>
+    <description>Home Service bookings must include both a service address and a scheduled visit time.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Service_Mode__c, "Home Service"),
+    OR(
+        ISBLANK(Service_Address__c),
+        ISBLANK(Scheduled_Visit_Time__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Service_Address__c</errorDisplayField>
+    <errorMessage>Service Address and Scheduled Visit Time are required for Home Service bookings.</errorMessage>
+</ValidationRule>

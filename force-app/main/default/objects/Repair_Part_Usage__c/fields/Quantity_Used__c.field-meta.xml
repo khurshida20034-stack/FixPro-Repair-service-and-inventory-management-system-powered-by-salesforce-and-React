@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantity_Used__c</fullName>
+    <label>Quantity Used</label>
+    <description>Number of units of the spare part consumed on this repair, used to calculate line totals and stock usage.</description>
+    <inlineHelpText>Enter how many units of this part were used, as a whole number. Defaults to 1.</inlineHelpText>
+    <type>Number</type>
+    <precision>6</precision>
+    <scale>0</scale>
+    <required>true</required>
+    <defaultValue>1</defaultValue>
+</CustomField>

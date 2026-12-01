@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Original_Repair_Order__c</fullName>
+    <label>Original Repair Order</label>
+    <description>Earlier repair order that this one follows up on, used to trace warranty claims back to the original repair.</description>
+    <inlineHelpText>For a warranty claim or repeat repair, select the original repair order. Leave blank for new repairs.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>Repair_Order__c</referenceTo>
+    <relationshipLabel>Warranty Claims</relationshipLabel>
+    <relationshipName>Warranty_Claims</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

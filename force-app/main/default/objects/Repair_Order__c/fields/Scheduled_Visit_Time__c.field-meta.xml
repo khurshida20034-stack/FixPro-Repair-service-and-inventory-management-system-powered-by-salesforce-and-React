@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scheduled_Visit_Time__c</fullName>
+    <label>Scheduled Visit Time</label>
+    <description>Date and time the technician is booked to visit the customer, used for scheduling and visit reminders.</description>
+    <inlineHelpText>Enter the date and time of the planned technician visit. Only needed for home service repairs.</inlineHelpText>
+    <type>DateTime</type>
+    <required>false</required>
+</CustomField>

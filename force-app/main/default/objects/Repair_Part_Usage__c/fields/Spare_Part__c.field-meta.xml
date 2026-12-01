@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spare_Part__c</fullName>
+    <label>Spare Part</label>
+    <description>Spare part from inventory that was used on the repair, used to track parts consumption and pull pricing and cost.</description>
+    <inlineHelpText>Select the spare part used. A spare part that has been used on a repair cannot be deleted.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>Spare_Part__c</referenceTo>
+    <relationshipLabel>Repair Part Usages</relationshipLabel>
+    <relationshipName>Repair_Part_Usages</relationshipName>
+    <required>true</required>
+    <deleteConstraint>Restrict</deleteConstraint>
+</CustomField>

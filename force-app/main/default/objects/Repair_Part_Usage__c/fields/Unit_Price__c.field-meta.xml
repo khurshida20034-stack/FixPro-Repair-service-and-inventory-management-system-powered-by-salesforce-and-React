@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Price__c</fullName>
+    <label>Unit Price</label>
+    <description>Price charged to the customer for one unit of the part on this repair, intended to be stamped from the spare part selling price.</description>
+    <inlineHelpText>Enter the price charged per unit. If your org stamps this automatically, it copies the spare part's selling price when left blank.</inlineHelpText>
+    <type>Currency</type>
+    <precision>10</precision>
+    <scale>2</scale>
+    <required>false</required>
+</CustomField>

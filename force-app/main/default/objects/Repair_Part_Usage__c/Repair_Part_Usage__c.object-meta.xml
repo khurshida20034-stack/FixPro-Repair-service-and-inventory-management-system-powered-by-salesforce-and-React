@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Repair Part Usage</label>
+    <pluralLabel>Repair Part Usages</pluralLabel>
+    <description>The Repair Part Usage object records spare parts consumed on a repair order. It captures Repair Order (parent), Spare Part (required), Quantity Used (required, default 1), Unit Price, and Unit Cost Snapshot; Line Total and Line Cost auto-calculate from quantity. Commonly used for parts tracking, billing, and margin analysis.</description>
+    <nameField>
+        <label>Usage Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>RPU-{0000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <enableReports>true</enableReports>
+</CustomObject>

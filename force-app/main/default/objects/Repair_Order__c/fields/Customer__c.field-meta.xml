@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer__c</fullName>
+    <label>Customer</label>
+    <description>Contact who dropped off the device and is the point of contact for this repair, used for repair history and notifications.</description>
+    <inlineHelpText>Select the customer contact for this repair. A contact with repair orders cannot be deleted.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Repair Orders</relationshipLabel>
+    <relationshipName>Repair_Orders</relationshipName>
+    <required>true</required>
+    <deleteConstraint>Restrict</deleteConstraint>
+</CustomField>

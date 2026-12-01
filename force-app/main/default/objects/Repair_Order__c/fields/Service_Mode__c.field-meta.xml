@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Mode__c</fullName>
+    <label>Service Mode</label>
+    <description>Where the repair is carried out, either at the shop or at the customer's location, used to plan visits and apply visit charges.</description>
+    <inlineHelpText>Select In-Shop if the customer brings the device in, or Home Service if a technician visits. New orders default to In-Shop.</inlineHelpText>
+    <type>Picklist</type>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>In-Shop</fullName>
+                <default>true</default>
+                <label>In-Shop</label>
+            </value>
+            <value>
+                <fullName>Home Service</fullName>
+                <default>false</default>
+                <label>Home Service</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Cost_Snapshot__c</fullName>
+    <label>Unit Cost Snapshot</label>
+    <description>Purchase cost of one unit of the part at the time of use, kept so margin stays accurate if the spare part cost later changes.</description>
+    <inlineHelpText>Enter the cost per unit at the time of use. If your org stamps this automatically, it copies the spare part's unit cost when left blank.</inlineHelpText>
+    <type>Currency</type>
+    <precision>10</precision>
+    <scale>2</scale>
+    <required>false</required>
+</CustomField>

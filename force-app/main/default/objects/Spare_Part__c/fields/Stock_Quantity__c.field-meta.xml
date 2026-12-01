@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stock_Quantity__c</fullName>
+    <label>Stock Quantity</label>
+    <description>Number of units of this spare part currently on hand, used to check availability and trigger restocking.</description>
+    <inlineHelpText>Enter the number of units currently in stock as a whole number. New records start at 0.</inlineHelpText>
+    <type>Number</type>
+    <precision>6</precision>
+    <scale>0</scale>
+    <required>true</required>
+    <defaultValue>0</defaultValue>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone__c</fullName>
+    <label>Phone</label>
+    <description>Contact phone number for reaching the technician during repair operations.</description>
+    <inlineHelpText>Enter the best phone number to reach the technician, including area code.</inlineHelpText>
+    <type>Phone</type>
+    <required>false</required>
+</CustomField>

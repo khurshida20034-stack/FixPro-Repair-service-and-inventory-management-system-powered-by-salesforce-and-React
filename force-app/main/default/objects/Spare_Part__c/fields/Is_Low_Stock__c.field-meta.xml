@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Low_Stock__c</fullName>
+    <label>Is Low Stock</label>
+    <description>Automatically flags a spare part as low stock when its quantity on hand is at or below the reorder level.</description>
+    <inlineHelpText>Checked automatically when Stock Quantity is less than or equal to Reorder Level. This field cannot be edited.</inlineHelpText>
+    <type>Checkbox</type>
+    <formula><![CDATA[Stock_Quantity__c <= Reorder_Level__c]]></formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>

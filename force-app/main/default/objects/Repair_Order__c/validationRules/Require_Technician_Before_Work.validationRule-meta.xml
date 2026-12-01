@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Technician_Before_Work</fullName>
+    <active>true</active>
+    <description>A technician must be assigned before a repair can move to In Progress, Ready, or Completed.</description>
+    <errorConditionFormula>AND(
+    ISBLANK(Technician__c),
+    OR(
+        ISPICKVAL(Status__c, "In Progress"),
+        ISPICKVAL(Status__c, "Ready"),
+        ISPICKVAL(Status__c, "Completed")
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Technician__c</errorDisplayField>
+    <errorMessage>Assign a Technician before moving this repair to In Progress, Ready, or Completed.</errorMessage>
+</ValidationRule>

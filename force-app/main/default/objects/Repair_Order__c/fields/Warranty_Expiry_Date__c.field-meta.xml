@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Expiry_Date__c</fullName>
+    <label>Warranty Expiry Date</label>
+    <description>Date the 90-day repair warranty ends, calculated from the completed date, used to validate warranty claims.</description>
+    <inlineHelpText>Calculated automatically as 90 days after the Completed Date. Blank until the repair is completed. This field cannot be edited.</inlineHelpText>
+    <type>Date</type>
+    <formula><![CDATA[IF(ISBLANK(Completed_Date__c), NULL, Completed_Date__c + 90)]]></formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+</CustomField>

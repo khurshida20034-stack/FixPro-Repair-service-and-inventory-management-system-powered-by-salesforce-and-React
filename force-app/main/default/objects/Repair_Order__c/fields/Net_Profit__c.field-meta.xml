@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_Profit__c</fullName>
+    <label>Net Profit</label>
+    <description>Profit on the repair before tax, calculated as service charge plus parts total plus visit charge minus the cost of parts used.</description>
+    <inlineHelpText>Calculated automatically as Service Charge plus Parts Total plus Visit Charge, minus Parts Cost Total. This field cannot be edited.</inlineHelpText>
+    <type>Currency</type>
+    <precision>12</precision>
+    <scale>2</scale>
+    <formula><![CDATA[(Service_Charge__c + Parts_Total__c + Visit_Charge__c) - Parts_Cost_Total__c]]></formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>

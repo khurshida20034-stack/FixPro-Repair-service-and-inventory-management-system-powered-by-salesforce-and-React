@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Work_Without_Approval</fullName>
+    <active>true</active>
+    <description>Blocks moving a repair into In Progress, Ready, or Completed while customer approval is Pending/Rejected or an estimate over Rs. 5,000 is unapproved.</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Status__c, "In Progress"),
+        ISPICKVAL(Status__c, "Ready"),
+        ISPICKVAL(Status__c, "Completed")
+    ),
+    OR(
+        ISPICKVAL(Customer_Approval_Status__c, "Pending"),
+        ISPICKVAL(Customer_Approval_Status__c, "Rejected"),
+        AND(
+            Estimated_Cost__c &gt; 5000,
+            NOT(Estimate_Approved__c)
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Repair cannot proceed until the customer approves the estimate (and Manager approval is granted for estimates above Rs. 5,000).</errorMessage>
+</ValidationRule>

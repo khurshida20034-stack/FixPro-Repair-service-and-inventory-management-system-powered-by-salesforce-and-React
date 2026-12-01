@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Repair_Order__c</fullName>
+    <label>Repair Order</label>
+    <description>Parent repair order that consumed the spare part, used to group parts lines under each repair and roll up parts totals.</description>
+    <inlineHelpText>Select the repair order this part was used on. Deleting the repair order also deletes its part usage lines.</inlineHelpText>
+    <type>MasterDetail</type>
+    <referenceTo>Repair_Order__c</referenceTo>
+    <relationshipLabel>Repair Part Usages</relationshipLabel>
+    <relationshipName>Repair_Part_Usages</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Repair Order</label>
+    <pluralLabel>Repair Orders</pluralLabel>
+    <description>The Repair Order object tracks device repairs, in-shop or at home. It captures Customer (required), Status, Service Mode, Customer Approval Status, and Visit Charge; Parts Total rolls up part usage lines, and Subtotal, GST Amount, Grand Total and Net Profit auto-calculate. Commonly used for scheduling, billing, and profitability tracking.</description>
+    <nameField>
+        <label>Repair Order Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>FIX-{0000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <enableActivities>true</enableActivities>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableHistory>true</enableHistory>
+</CustomObject>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GST_Amount__c</fullName>
+    <label>GST Amount (18%)</label>
+    <description>GST charged on the repair at 18 percent, calculated on the service charge plus parts total plus visit charge.</description>
+    <inlineHelpText>Calculated automatically as 18% of Service Charge plus Parts Total plus Visit Charge. This field cannot be edited.</inlineHelpText>
+    <type>Currency</type>
+    <precision>12</precision>
+    <scale>2</scale>
+    <formula><![CDATA[(Service_Charge__c + Parts_Total__c + Visit_Charge__c) * 0.18]]></formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>
