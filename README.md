@@ -1,58 +1,124 @@
-# Salesforce DX Project
+# FixPro — Device Repair & Inventory Management Platform
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A full-stack **Salesforce + React** device repair, spare-parts inventory, and zero-login customer self-service platform. Built with Salesforce Multi-Framework (`UIBundle`), Experience Cloud, TypeScript, Tailwind CSS, bulkified Apex triggers, and a custom Apex REST API.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+---
 
-## Prerequisites
+## Live Demo
 
-Before you start, make sure you have:
+* **Public Customer Portal (No Login Required):** [https://khurshida-dev-ed.develop.my.site.com/fixpro](https://khurshida-dev-ed.develop.my.site.com/fixpro)
+* **One-Click Test Ticket:** Click **Try Live Demo Order (`FIX-0001`)** on the homepage, or look it up manually on `/track`:
+  * **Order Number:** `FIX-0001`
+  * **Registered Email:** `demo@fixpro.in`
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+---
+
+## Key Features
+
+### Customer Self-Service Portal (React + Experience Cloud)
+* **Zero-Login Repair Booking (`/book`):** Customers book repairs for Laptops, Phones, or Small Electronics with instant `FIX-XXXX` order generation synced directly to Salesforce CRM.
+* **In-Shop & Doorstep Home Service:** Dynamically validates and captures service address and preferred visit date/time when Home Service is selected.
+* **Live Order Tracking (`/track`):** Displays a 5-stage repair progress bar (`New` → `Diagnosing` → `In Progress` → `Completed` → `Delivered`), assigned technician details, expected delivery, and warranty expiry.
+* **Online Estimate Approval:** Surfaces an interactive **Approve / Reject** banner when an estimate is pending, updating the Salesforce record in real time via `PATCH`.
+* **Itemized Parts & GST Billing:** Shows spare part line items, service/visit charges, 18% GST breakdown, and Grand Total formatted in INR (`₹`).
+
+### Salesforce Backend & Automation
+* **Inventory & Repair Triggers:** Bulkified Apex triggers manage spare-part usage, stock updates, and automated restock tracking.
+* **Declarative Automation:** Combines Before-Save Flows, Validation Rules, and an Approval Process to enforce data integrity and operational workflows.
+* **Security-First Guest Architecture:** Public visitors never receive direct SObject permissions; all guest traffic routes through `FixProCustomerApi` scoped by a dedicated `fixpro_Guest_User_Api_Access` Permission Set while keeping internal role-based Permission Sets intact.
+* **Automated Test Suite:** Verified with **44/44 passing Apex unit tests** covering triggers, business rules, and REST endpoints (`FixProCustomerApiTest`).
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Tailwind CSS v4, React Router 8, Vite, Lucide React, Sonner |
+| **Salesforce UI Hosting** | Salesforce Multi-Framework (`UIBundle`), `@salesforce/platform-sdk` (`createDataSDK`), Experience Cloud (Digital Experiences) |
+| **Backend & API** | Apex REST (`FixProCustomerApi`), Bulkified Apex Triggers, SOQL |
+| **Automation & Security** | Before-Save Flows, Validation Rules, Approval Processes, Role-Based & Guest Permission Sets |
+| **Tooling** | Salesforce CLI (`sf`), Node.js, Salesforce Code Builder |
+
+---
+
+## Data Model
+
+Built on standard `Contact` records connected to five custom objects:
+
+* **`Repair_Order__c`** — Core repair ticket (`FIX-XXXX`), device details, service mode, status, estimate approval, INR billing, GST, and warranty dates.
+* **`Spare_Part__c`** — Inventory catalogue with SKU, category, stock quantity, reorder level, unit cost, and selling price.
+* **`Repair_Part_Usage__c`** — Junction object logging spare parts consumed per repair order.
+* **`Restock_Order__c`** — Automated/tracked restock requests for low-stock spare parts.
+* **`Technician__c`** — Service technicians assigned to repair tickets.
+
+---
+
+## Custom Apex REST API (`FixProCustomerApi`)
+
+All frontend requests use `@salesforce/platform-sdk`'s `createDataSDK().fetch(...)` against Experience Cloud's guest REST endpoint:
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/services/apexrest/fixpro/v1/orders/{orderNumber}?email={email}` | Fetch live order status, itemized spare parts, and GST cost breakdown |
+| `POST` | `/services/apexrest/fixpro/v1/orders` | Create/link customer `Contact` and log a new `Repair_Order__c` |
+| `PATCH` | `/services/apexrest/fixpro/v1/orders/{orderNumber}` | Submit customer estimate decision (`Approved` or `Rejected`) |
+
+---
 
 ## Project Structure
 
-Your DX project follows this structure:
+```text
+fixflow/
+├── force-app/main/default/
+│   ├── classes/                    # FixProCustomerApi, trigger handlers & 44 unit tests
+│   ├── triggers/                   # Bulkified inventory & repair order triggers
+│   ├── objects/                    # Custom objects, fields & validation rules
+│   ├── flows/                      # Before-save automation flows
+│   ├── approvalProcesses/          # Approval workflows
+│   ├── permissionsets/             # Role-based & Guest User API permission sets
+│   ├── digitalExperiences/         # Experience Cloud app container config
+│   ├── networks/ & sites/          # Public Experience Cloud site metadata
+│   └── uiBundles/fixpro/           # React + TypeScript + Tailwind v4 frontend
+│       └── src/
+│           ├── api/fixproApi.ts
+│           ├── components/FixProLayout.tsx
+│           ├── pages/FixProHome.tsx
+│           ├── pages/TrackOrderPage.tsx
+│           ├── pages/BookRepairPage.tsx
+│           └── routes.tsx
+└── sfdx-project.json
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+---
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+## Local Build & Salesforce Deployment
 
-## Get Started
+### Prerequisites
+* Node.js (v22+)
+* Salesforce CLI (`sf`) authenticated to a Salesforce org with Digital Experiences and Multi-Framework apps enabled
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+### Build, Deploy & Publish
+```bash
+# 1. Install dependencies and build the React UIBundle
+cd force-app/main/default/uiBundles/fixpro
+npm install
+npm run build
+cd ../../../../..
 
-## Common Salesforce CLI Commands
+# 2. Deploy metadata and UIBundle to the target org
+sf project deploy start --source-dir force-app
 
-Here are common CLI commands that you'll use the most:
+# 3. Publish the public Experience Cloud site
+sf community publish --name fixpro
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+# 4. Run all Apex unit tests
+sf apex run test --test-level RunLocalTests --result-format human --synchronous
+```
 
-## Use Agentforce Vibes to Build Lightning Apps
+---
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+## Author
 
-## Additional Resources
-
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+**Sk Khurshida Banu**
 
